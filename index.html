@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid ul Adha Mubarak!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: radial-gradient(circle, #0f2027, #203a43, #2c5364);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            color: #fff;
+            text-align: center;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            max-width: 90%;
+            width: 450px;
+            transform: scale(0);
+            animation: popup 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        .crescent {
+            font-size: 80px;
+            color: #ffd700;
+            filter: drop-shadow(0 0 20px #ffd700);
+            animation: float 3s ease-in-out infinite;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin: 20px 0;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255,215,0,0.3);
+            font-family: 'Georgia', serif;
+        }
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #e0e0e0;
+        }
+        .sender {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #00ffcc;
+            text-shadow: 0 0 8px rgba(0,255,204,0.3);
+            opacity: 0;
+            animation: fadeIn 1s ease-in forwards;
+            animation-delay: 1.5s;
+        }
+        @keyframes popup {
+            to { transform: scale(1); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        /* Simple confetti particle style */
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #ffd700;
+            top: -10px;
+            border-radius: 50%;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="crescent">🌙❣️</div>
+        <h1>Eid ul Adha Mubarak</h1>
+        <p> 
+لَن يَنَالَ اللَّهَ لُحُومُهَا وَلَا دِمَاؤُهَا وَلَٰكِن يَنَالُهُ التَّقْوَىٰ مِنكُمْ ۚ</p>
+<p>Their meat will not reach Allah, nor will their blood, but what reaches Him is piety from you.</p>
+<p>اللہ تک نہ ان کا گوشت پہنچتا ہے اور نہ ان کا خون، بلکہ اس تک تمہارا تقویٰ پہنچتا ہے۔</p>
+    <p>  Al Quran Surah Al-Hajj, 22:37</p>
+        <div class="sender">Best Wishes From:<br>✨ Syed Zaigham Naqvi ✨</div>
+    </div>
+
+    <script>
+        // Generate continuous falling confetti
+        function createConfetti() {
+            const colors = ['#ffd700', '#00ffcc', '#ff007f', '#ffffff', '#ff9900'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = confetti.style.height = (Math.random() * 6 + 4) + 'px';
+                    document.body.appendChild(confetti);
+                    
+                    // Remove after animation finishes to save memory
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 150);
+            }
+        }
+        window.onload = () => {
+            createConfetti();
+            setInterval(createConfetti, 5000);
+        };
+    </script>
+</body>
+</html>
